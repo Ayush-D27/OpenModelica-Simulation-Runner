@@ -1,6 +1,6 @@
 # OpenModelica Simulation Runner
 
-A desktop application developed using **Python** and **PyQt6** that provides a graphical interface for executing compiled **OpenModelica** simulation executables. The application enables users to browse a compiled executable, specify simulation start and stop times, validate inputs, execute the simulation, and verify the generated result file.
+A desktop application developed using **Python** and **PyQt6** that provides a graphical interface for executing compiled **OpenModelica** simulation executables. The application allows users to browse a compiled executable, specify simulation start and stop times, validate inputs, execute the simulation, and verify the generated result file.
 
 ---
 
@@ -11,7 +11,7 @@ A desktop application developed using **Python** and **PyQt6** that provides a g
 - Execute simulations using Python's `subprocess` module
 - Automatically detect the generated `.mat` result file
 - Display color-coded execution status
-- Show detailed success and error messages
+- Display success and error messages
 - Modular code structure following Object-Oriented Programming (OOP) principles
 
 ---
@@ -33,20 +33,12 @@ OpenModelica-Simulation-Runner/
 │
 ├── models/
 │   └── NonInteractingTanks/
-│       ├── FlowConnect.mo
-│       ├── Tank.mo
-│       ├── Tank2.mo
-│       ├── TwoConnectedTanks.mo
+│       ├── Modelica source files (.mo)
 │       ├── package.mo
 │       ├── package.order
 │       ├── TwoConnectedTanks.exe
 │       ├── TwoConnectedTanks.bat
-│       ├── TwoConnectedTanks_info.json
-│       ├── TwoConnectedTanks_external_functions.json
-│       ├── TwoConnectedTanks_init.html
-│       ├── TwoConnectedTanks_jacA.bin
-│       ├── TwoConnectedTanks_prof.intdata
-│       ├── TwoConnectedTanks_prof.realdata
+│       ├── Generated runtime files
 │       └── TwoConnectedTanks_res.mat
 │
 ├── screenshots/
@@ -78,7 +70,7 @@ git clone https://github.com/Ayush-D27/OpenModelica-Simulation-Runner.git
 cd OpenModelica-Simulation-Runner
 ```
 
-Install the required dependency:
+Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
@@ -88,7 +80,7 @@ pip install -r requirements.txt
 
 ## How to Run
 
-Launch the application:
+Run the application:
 
 ```bash
 python main.py
@@ -121,8 +113,6 @@ The application validates user input before executing the simulation.
 
 ## Screenshots
 
-## Screenshots
-
 ### Main Window
 
 ![Main Window](screenshots/main_window.png)
@@ -133,14 +123,7 @@ The application validates user input before executing the simulation.
 
 ### Simulation Output in OMEdit
 
-![OMEdit Output](screenshots/omedit_output.png)
-
-## Future Improvements
-
-- Support floating-point simulation times
-- Open generated result files directly from the application
-- Allow users to configure additional simulation parameters
-- Maintain simulation execution history
+![Simulation Output](screenshots/omedit_output.png)
 
 ---
 
