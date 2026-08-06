@@ -134,7 +134,6 @@ The application validates user input before executing the simulation.
 ### Simulation Output in OMEdit
 
 ![OMEdit Output](screenshots/omedit_output.png)
----
 
 ## Future Improvements
 
