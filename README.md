@@ -33,13 +33,16 @@ OpenModelica-Simulation-Runner/
 │
 ├── models/
 │   └── NonInteractingTanks/
-│       ├── Modelica source files (.mo)
+│       ├── Tank.mo                              # First tank model
+│       ├── Tank2.mo                             # Second tank model
+│       ├── FlowConnect.mo                       # Connector between tanks
+│       ├── TwoConnectedTanks.mo                 # Top-level model
 │       ├── package.mo
 │       ├── package.order
-│       ├── TwoConnectedTanks.exe
+│       ├── TwoConnectedTanks.exe                # Compiled executable
 │       ├── TwoConnectedTanks.bat
-│       ├── Generated runtime files
-│       └── TwoConnectedTanks_res.mat
+│       ├── TwoConnectedTanks_res.mat            # Sample simulation result
+│       └── Other generated runtime/profiling files (.json, .xml, .bin, .intdata, .realdata, .log)
 │
 ├── screenshots/
 │   ├── main_window.png
@@ -47,9 +50,11 @@ OpenModelica-Simulation-Runner/
 │   └── omedit_output.png
 │
 ├── ui/
+│   ├── __init__.py
 │   └── main_window.py
 │
 ├── utils/
+│   ├── __init__.py
 │   ├── runner.py
 │   └── validator.py
 │
@@ -104,6 +109,7 @@ python main.py
 
 The application validates user input before executing the simulation.
 
+- Start Time and Stop Time must be integers.
 - Start Time must be a non-negative integer.
 - Stop Time must be less than **5**.
 - Start Time must be less than Stop Time.
@@ -127,6 +133,14 @@ The application validates user input before executing the simulation.
 
 ---
 
+## Known Limitations
+
+- The GUI is unresponsive while a simulation is running, since `subprocess.run()` is a blocking call on the main thread. A future improvement would be to run the executable in a background thread (`QThread`) or via `QProcess` so the interface stays responsive during longer simulations.
+- The `-override` start/stop time flag currently accepts integers only, and Stop Time is capped below 5 to match the behavior of the included `Tank.mo` model (its outflow logic changes at `time <= 5`). A more general version of this tool would make that bound configurable per model rather than hardcoded.
+- Executable discovery for OpenModelica's runtime DLLs relies on the `OPENMODELICAHOME` environment variable being set correctly by the OpenModelica installer; if it is missing, the app still attempts to run the executable but PATH will not include OpenModelica's `bin` folder.
+
+---
+
 ## Acknowledgments
 
-This project was developed as part of the **FOSSEE OpenModelica Internship Screening Task**.
+This project was developed as part of the **FOSSEE OpenModelica Internship Screening Task**. The included `TwoConnectedTanks` model (two non-interacting tanks connected via a shared flow connector) was built and compiled in OMEdit as the target simulation for this GUI to run.
